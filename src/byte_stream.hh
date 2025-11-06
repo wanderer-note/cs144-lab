@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstdint>
+#include <deque>
+#include <queue>
 #include <string>
 #include <string_view>
 
@@ -23,8 +25,12 @@ public:
 
 protected:
   // Please add any additional state to the ByteStream here, and not to the Writer and Reader interfaces.
-  uint64_t capacity_;
+  uint64_t capacity_; // 总容量
   bool error_ {};
+  uint64_t bytes_total;   // 总进入字节数
+  uint64_t bytes_outChan; // 已经弹出的字节数
+  bool status;            // true为关闭
+  std::string _buffer;    // 缓冲区
 };
 
 class Writer : public ByteStream
